@@ -5,17 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Musikraten</title>
 <style>
-  body { margin:0; height:100vh; display:flex; align-items:center;
-         justify-content:center; background:#121212; font-family:sans-serif; }
-  #btn { width:180px; height:180px; border-radius:50%; border:0;
-         background:#1db954; color:#fff; font-size:72px; cursor:pointer; }
-  #embed { position:fixed; bottom:0; left:0; width:300px; height:152px;
-           opacity:0.01; pointer-events:none; }
+  html, body { margin:0; height:100%; background:#121212; overflow:hidden; }
+  body { display:flex; align-items:center; justify-content:center;
+         font-family:sans-serif; }
+
+  /* Rahmen für den Spotify-Player: bleibt unsichtbar und nicht anklickbar */
+  #wrap { position:fixed; left:0; bottom:0; width:300px; height:152px;
+          opacity:0.01; pointer-events:none; z-index:0; overflow:hidden; }
+
+  /* Deckende Fläche über dem Player, damit nie etwas durchscheint */
+  #cover { position:fixed; inset:0; background:#121212;
+           pointer-events:none; z-index:1; }
+
+  #btn { position:relative; z-index:2; width:180px; height:180px;
+         border-radius:50%; border:0; background:#1db954; color:#fff;
+         font-size:72px; cursor:pointer; }
 </style>
 </head>
 <body>
+<div id="wrap"><div id="embed"></div></div>
+<div id="cover"></div>
 <button id="btn">▶</button>
-<div id="embed"></div>
 
 <script src="https://open.spotify.com/embed/iframe-api/v1" async></script>
 <script>
